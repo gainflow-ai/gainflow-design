@@ -6,16 +6,22 @@ Give your coding agent a starting point for colors, type and buttons. Each file 
 
 ![Eight example buttons rendered using the extracted colors and corner radii. Values and font names are listed below.](../assets/gallery.png)
 
-| File | Typeface | Button | Radius | Source |
-| :--- | :--- | :--- | :--- | :--- |
-| [Linear](linear/DESIGN.md) | Inter | `#E5E5E6` | Pill | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/linear/DESIGN.md) |
-| [Stripe](stripe/DESIGN.md) | Söhne | `#533AFD` | 4px | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/stripe/DESIGN.md) |
-| [GitHub](github/DESIGN.md) | Mona Sans | `#08872B` | 6px | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/github/DESIGN.md) |
-| [Figma](figma/DESIGN.md) | figmaSans | `#000000` | 8px | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/figma/DESIGN.md) |
-| [Vercel](vercel/DESIGN.md) | Geist Sans | `#171717` | Pill | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/vercel/DESIGN.md) |
-| [Cursor](cursor/DESIGN.md) | CursorGothic | `#26251E` | Pill | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/cursor/DESIGN.md) |
-| [Notion](notion/DESIGN.md) | Die Grotesk | `#000000` | Pill | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/notion/DESIGN.md) |
-| [Slack](slack/DESIGN.md) | Salesforce Sans | `#730394` | 4px | [Raw](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/slack/DESIGN.md) |
+- **[Linear](linear/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/linear/DESIGN.md)<br>
+  Inter · `#E5E5E6` · Pill
+- **[Stripe](stripe/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/stripe/DESIGN.md)<br>
+  Söhne · `#533AFD` · 4px
+- **[GitHub](github/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/github/DESIGN.md)<br>
+  Mona Sans · `#08872B` · 6px
+- **[Figma](figma/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/figma/DESIGN.md)<br>
+  figmaSans · `#000000` · 8px
+- **[Vercel](vercel/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/vercel/DESIGN.md)<br>
+  Geist Sans · `#171717` · Pill
+- **[Cursor](cursor/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/cursor/DESIGN.md)<br>
+  CursorGothic · `#26251E` · Pill
+- **[Notion](notion/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/notion/DESIGN.md)<br>
+  Die Grotesk · `#000000` · Pill
+- **[Slack](slack/DESIGN.md)** · [Raw file](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/slack/DESIGN.md)<br>
+  Salesforce Sans · `#730394` · 4px
 
 ## Try one
 

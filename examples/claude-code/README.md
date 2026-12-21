@@ -6,12 +6,12 @@
 
 We gave Claude Code the [same prompt](prompt.txt) in two clean folders. One had no design file. The other contained only the Linear excerpt named `DESIGN.md`. The prompt names no brand. It asks Claude to read a local file if one exists and choose its own styles otherwise.
 
-| Rendered CSS | [Without the file](without.html) | [With the Linear file](with.html) |
-| :--- | :--- | :--- |
-| Button background | `#4F46E5` | `#E5E5E6` |
-| Button radius | `12px` | `9999px` |
-| Card radius | `20px` | `16px` |
-| Typeface | Inter | Inter |
+## What changed
+
+- [Without DESIGN.md](without.html) Claude chose a violet button (`#4F46E5`) with a `12px` radius and a white card with `20px` corners.
+- [With DESIGN.md](with.html) Claude used the file’s light button (`#E5E5E6`) with a `9999px` radius and a dark card with `16px` corners.
+
+Both cards use Inter.
 
 ## Repeat the experiment
 
