@@ -1,0 +1,72 @@
+{
+  "name": "gainflow-design",
+  "version": "0.2.0",
+  "description": "Turn a website into DESIGN.md for coding agents. Extract colors, typography, CSS variables and Tailwind tokens, and save the logo as SVG.",
+  "keywords": [
+    "gainflow",
+    "design-md",
+    "design-system",
+    "design-tokens",
+    "styleguide",
+    "brand",
+    "logo",
+    "svg",
+    "ai-agents",
+    "cli",
+    "typography",
+    "color-palette",
+    "tailwindcss",
+    "claude-code",
+    "codex"
+  ],
+  "homepage": "https://docs.gainflow.ai/sdks/design-cli",
+  "bugs": {
+    "url": "https://github.com/gainflow-ai/gainflow-design/issues"
+  },
+  "author": "Gainflow <hello@gainflow.ai> (https://gainflow.ai)",
+  "llms": "https://gainflow.ai/llms.txt",
+  "llmsFull": "https://gainflow.ai/llms-full.txt",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "bin": {
+    "gainflow-design": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples/gainflow/DESIGN.md",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gainflow-ai/gainflow-design.git"
+  }
+}
