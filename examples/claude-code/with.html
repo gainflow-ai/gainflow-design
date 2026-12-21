@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team pricing</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { width: 340px; height: 392px; font-family: Inter, sans-serif; }
+  .card {
+    width: 340px;
+    height: 392px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #0d0e11 0%, #08090b 100%);
+    color: #f7f8f8;
+    border: 1px solid rgba(247, 248, 248, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  header { display: flex; align-items: center; gap: 10px; height: 24px; }
+  header svg { width: 22px; height: 22px; flex: none; color: #e5e5e6; }
+  h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.01em; }
+  .price { display: flex; align-items: baseline; gap: 8px; margin: 20px 0 0; white-space: nowrap; }
+  .price strong { font-size: 52px; line-height: 56px; font-weight: 700; letter-spacing: -0.03em; }
+  .price span { font-size: 14px; line-height: 20px; color: rgba(247, 248, 248, 0.6); }
+  hr { border: 0; height: 1px; background: rgba(247, 248, 248, 0.12); margin: 20px 0 20px; flex: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  li { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; white-space: nowrap; color: #f7f8f8; }
+  li svg { width: 18px; height: 18px; flex: none; color: #e5e5e6; }
+  button {
+    margin-top: auto;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 9999px;
+    background: #e5e5e6;
+    color: #08090a;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<article class="card">
+  <header>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 3 7.5 12 12l9-4.500z"/>
+      <path d="m3 12 9 4.500 9-4.500"/>
+      <path d="m3 16.500 9 4.500 9-4.500"/>
+    </svg>
+    <h1>Team</h1>
+  </header>
+  <p class="price"><strong>$18</strong><span>per seat / month</span></p>
+  <hr>
+  <ul>
+    <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke-opacity="0.35"/><path d="m5.800 9.200 2.300 2.300 4.200-4.700"/></svg>Unlimited projects</li>
+    <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke-opacity="0.35"/><path d="m5.800 9.200 2.300 2.300 4.200-4.700"/></svg>Shared workspaces</li>
+    <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke-opacity="0.35"/><path d="m5.800 9.200 2.300 2.300 4.200-4.700"/></svg>Priority support</li>
+  </ul>
+  <button type="button">Start free trial</button>
+</article>
+</body>
+</html>

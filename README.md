@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://docs.gainflow.ai/sdks/design-cli">Documentation</a> ·
   <a href="https://github.com/gainflow-ai/gainflow-design/blob/main/examples/gainflow/DESIGN.md">Example output</a> ·
+  <a href="https://github.com/gainflow-ai/gainflow-design/blob/main/gallery/README.md">Free gallery</a> ·
   <a href="https://www.npmjs.com/package/gainflow-design">npm</a> ·
   <a href="https://github.com/gainflow-ai/gainflow-design">GitHub</a>
 </p>
@@ -32,6 +33,14 @@ This prints a bundled excerpt from [gainflow.ai](https://gainflow.ai). It runs o
 ```
 
 The [sample design file](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/gainflow/DESIGN.md) also includes Tailwind v4 tokens, a type scale and radii for individual components. For example, Gainflow uses pill buttons, 12px inputs and 16px cards.
+
+## See the difference
+
+[![Two pricing cards from the same Claude Code prompt. The Linear file changes a violet button with rounded corners to a light pill on a dark card.](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/assets/claude-code.png)](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/claude-code/README.md)
+
+[Watch the 13 second comparison](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/assets/claude-code.mp4) · [Prompt and original HTML](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/claude-code/README.md)
+
+[Pick a free DESIGN.md](https://github.com/gainflow-ai/gainflow-design/blob/main/gallery/README.md) for Linear, Stripe, GitHub, Figma, Vercel, Cursor, Notion or Slack. [Download all eight](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/gallery/design-files.zip) without an account or API key.
 
 ## Use your own domain
 
