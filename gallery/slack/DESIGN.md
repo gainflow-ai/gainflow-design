@@ -1,25 +1,51 @@
-# Slack · DESIGN.md
+---
+version: alpha
+name: "Slack"
+description: "Colors, fonts and button shape read from the public slack.com homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#730394"
+  on-primary: "#ffffff"
+  background: "#ffffff"
+  text: "#181818"
+typography:
+  heading:
+    fontFamily: "Salesforce-Avant-Garde"
+  body:
+    fontFamily: "Salesforce-Sans"
+rounded:
+  control: 4px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [slack.com](https://slack.com/) · 2026-12-21 · Extracted by Gainflow
+# Slack design system
 
-## Visual Overview
+Source: [slack.com](https://slack.com/) · 2026-12-28 · Extracted by Gainflow
 
-Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by `#730394` primary actions. Controls use `rounded` geometry (`4px`) with `Salesforce-Avant-Garde` typography.
+## Overview
 
-- **Theme Polarity:** Light-first
-- **Primary Brand Accent:** `#730394`
-- **Surface & Ink:** `#ffffff` / `#000000`
-- **Component Character:** `rounded` controls (`border-radius: 4px`)
-- **Font Pairing:** Display `Salesforce-Avant-Garde`, Body `Salesforce-Sans`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Light first (`light_first`)
+- **Surface and ink:** `#ffffff` page, `#181818` text
+- **Primary color:** `#730394`, for the main actions
+- **Buttons:** `rounded`, `4px` corners
+- **Fonts:** headings `Salesforce-Avant-Garde`, body `Salesforce-Sans`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Light-first (`light_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
 | Background | `#ffffff` | `--brand-bg` | `--color-brand-bg` |
-| Text | `#000000` | `--brand-text` | `--color-brand-text` |
+| Text | `#181818` | `--brand-text` | `--color-brand-text` |
 | Primary | `#730394` | `--brand-primary` | `--color-brand-primary` |
 | Button Background | `#730394` | `--brand-button-bg` | `--color-brand-button-bg` |
 | Button Text | `#ffffff` | `--brand-button-text` | `--color-brand-button-text` |
@@ -27,7 +53,7 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
 ```css
 :root {
   --brand-bg: #ffffff;
-  --brand-text: #000000;
+  --brand-text: #181818;
   --brand-primary: #730394;
   --brand-button-bg: #730394;
   --brand-button-text: #ffffff;
@@ -36,7 +62,7 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
 
 @theme {
   --color-brand-bg: #ffffff;
-  --color-brand-text: #000000;
+  --color-brand-text: #181818;
   --color-brand-primary: #730394;
   --color-brand-button-bg: #730394;
   --color-brand-button-text: #ffffff;
@@ -44,37 +70,24 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
 }
 ```
 
-- **Detected Palette:** `#730394` (primary), `#ffffff` (background), `#000000` (text)
+- **Detected palette:** `#730394` (primary), `#ffffff` (background), `#181818` (text)
 
-## Typography & Components
+## Typography
 
 - **Salesforce-Avant-Garde** (`css`)
 - **Salesforce-Sans** (`css`)
-- **Heading / Display:** `Salesforce-Avant-Garde`
+- **Heading:** `Salesforce-Avant-Garde`
 - **Body:** `Salesforce-Sans`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (system fallback)
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | Salesforce-Avant-Garde | 48px / 1.1 | 700 | -0.02em |
-| H2 | Salesforce-Avant-Garde | 36px / 1.15 | 600 | -0.02em |
-| H3 | Salesforce-Avant-Garde | 24px / 1.25 | 600 | -0.01em |
-| H4 | Salesforce-Avant-Garde | 20px / 1.3 | 600 | 0 |
-| H5 | Salesforce-Avant-Garde | 18px / 1.4 | 600 | 0 |
-| H6 | Salesforce-Avant-Garde | 14px / 1.4 | 600 | 0.02em |
-| Body | Salesforce-Sans | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `rounded` (border-radius: `4px`)
+- **Buttons:** `rounded` (border-radius: `4px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `4px` |
-| Input | `4px` |
-| Card | `calc(4px * 1.5)` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -83,3 +96,17 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
   border-radius: var(--brand-radius, 4px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#730394` for the main action on a screen.
+- Do design the light theme first.
+- Do set text in `Salesforce-Sans`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

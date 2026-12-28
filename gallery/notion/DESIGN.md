@@ -1,20 +1,46 @@
-# Notion · DESIGN.md
+---
+version: alpha
+name: "Notion"
+description: "Colors, fonts and button shape read from the public notion.com homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#000000"
+  on-primary: "#ffffff"
+  background: "#ffffff"
+  text: "#000000"
+typography:
+  heading:
+    fontFamily: "Die Grotesk"
+  body:
+    fontFamily: "Die Grotesk"
+rounded:
+  control: 9999px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [notion.so](https://notion.so/) · 2026-12-21 · Extracted by Gainflow
+# Notion design system
 
-## Visual Overview
+Source: [notion.com](https://notion.com/) · 2026-12-28 · Extracted by Gainflow
 
-Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by `#000000` primary actions. Controls use `pill` geometry (`9999px`) with `Die Grotesk` typography.
+## Overview
 
-- **Theme Polarity:** Light-first
-- **Primary Brand Accent:** `#000000`
-- **Surface & Ink:** `#ffffff` / `#000000`
-- **Component Character:** `pill` controls (`border-radius: 9999px`)
-- **Font Pairing:** Display `Die Grotesk`, Body `Die Grotesk`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Light first (`light_first`)
+- **Surface and ink:** `#ffffff` page, `#000000` text
+- **Primary color:** `#000000`, for the main actions
+- **Buttons:** `pill`, `9999px` corners
+- **Fonts:** headings `Die Grotesk`, body `Die Grotesk`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Light-first (`light_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
@@ -41,36 +67,23 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
 }
 ```
 
-- **Detected Palette:** `#ffffff` (background), `#000000` (text)
+- **Detected palette:** `#ffffff` (background), `#000000` (text)
 
-## Typography & Components
+## Typography
 
 - **Die Grotesk** (`css`)
-- **Heading / Display:** `Die Grotesk`
+- **Heading:** `Die Grotesk`
 - **Body:** `Die Grotesk`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (system fallback)
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | Die Grotesk | 48px / 1.1 | 700 | -0.02em |
-| H2 | Die Grotesk | 36px / 1.15 | 600 | -0.02em |
-| H3 | Die Grotesk | 24px / 1.25 | 600 | -0.01em |
-| H4 | Die Grotesk | 20px / 1.3 | 600 | 0 |
-| H5 | Die Grotesk | 18px / 1.4 | 600 | 0 |
-| H6 | Die Grotesk | 14px / 1.4 | 600 | 0.02em |
-| Body | Die Grotesk | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `pill` (border-radius: `9999px`)
+- **Buttons:** `pill` (border-radius: `9999px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `9999px` |
-| Input | `12px` |
-| Card | `16px` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -79,3 +92,17 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
   border-radius: var(--brand-radius, 9999px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#000000` for the main action on a screen.
+- Do design the light theme first.
+- Do set text in `Die Grotesk`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

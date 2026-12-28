@@ -1,20 +1,46 @@
-# Linear · DESIGN.md
+---
+version: alpha
+name: "Linear"
+description: "Colors, fonts and button shape read from the public linear.app homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#e5e5e6"
+  on-primary: "#08090a"
+  background: "#08090b"
+  text: "#f7f8f8"
+typography:
+  heading:
+    fontFamily: "Inter"
+  body:
+    fontFamily: "Inter"
+rounded:
+  control: 9999px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [linear.app](https://linear.app/) · 2026-12-21 · Extracted by Gainflow
+# Linear design system
 
-## Visual Overview
+Source: [linear.app](https://linear.app/) · 2026-12-28 · Extracted by Gainflow
 
-Dark-first interface pairing `#08090b` surfaces with `#f7f8f8` ink, anchored by `#e5e5e6` primary actions. Controls use `pill` geometry (`9999px`) with `Inter` typography.
+## Overview
 
-- **Theme Polarity:** Dark-first
-- **Primary Brand Accent:** `#e5e5e6`
-- **Surface & Ink:** `#08090b` / `#f7f8f8`
-- **Component Character:** `pill` controls (`border-radius: 9999px`)
-- **Font Pairing:** Display `Inter`, Body `Inter`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Dark first (`dark_first`)
+- **Surface and ink:** `#08090b` page, `#f7f8f8` text
+- **Primary color:** `#e5e5e6`, for the main actions
+- **Buttons:** `pill`, `9999px` corners
+- **Fonts:** headings `Inter`, body `Inter`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Dark-first (`dark_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
@@ -41,36 +67,23 @@ Dark-first interface pairing `#08090b` surfaces with `#f7f8f8` ink, anchored by 
 }
 ```
 
-- **Detected Palette:** `#08090b` (background), `#e5e5e6` (detected), `#f7f8f8` (text)
+- **Detected palette:** `#08090b` (background), `#e5e5e6` (detected), `#f7f8f8` (text)
 
-## Typography & Components
+## Typography
 
 - **Inter** (`css`)
-- **Heading / Display:** `Inter`
+- **Heading:** `Inter`
 - **Body:** `Inter`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (system fallback)
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | Inter | 48px / 1.1 | 700 | -0.02em |
-| H2 | Inter | 36px / 1.15 | 600 | -0.02em |
-| H3 | Inter | 24px / 1.25 | 600 | -0.01em |
-| H4 | Inter | 20px / 1.3 | 600 | 0 |
-| H5 | Inter | 18px / 1.4 | 600 | 0 |
-| H6 | Inter | 14px / 1.4 | 600 | 0.02em |
-| Body | Inter | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `pill` (border-radius: `9999px`)
+- **Buttons:** `pill` (border-radius: `9999px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `9999px` |
-| Input | `12px` |
-| Card | `16px` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -79,3 +92,17 @@ Dark-first interface pairing `#08090b` surfaces with `#f7f8f8` ink, anchored by 
   border-radius: var(--brand-radius, 9999px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#e5e5e6` for the main action on a screen.
+- Do design the dark theme first.
+- Do set text in `Inter`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

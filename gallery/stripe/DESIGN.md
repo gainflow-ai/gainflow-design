@@ -1,26 +1,56 @@
-# Stripe · DESIGN.md
+---
+version: alpha
+name: "Stripe"
+description: "Colors, fonts and button shape read from the public stripe.com homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#533afd"
+  on-primary: "#ffffff"
+  accent: "#061b31"
+  background: "#ffffff"
+  text: "#000000"
+typography:
+  heading:
+    fontFamily: "sohne"
+  body:
+    fontFamily: "sohne"
+  mono:
+    fontFamily: "SourceCodePro"
+rounded:
+  control: 4px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [stripe.com](https://stripe.com/) · 2026-12-21 · Extracted by Gainflow
+# Stripe design system
 
-## Visual Overview
+Source: [stripe.com](https://stripe.com/) · 2026-12-28 · Extracted by Gainflow
 
-Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by `#533afd` primary actions. Controls use `rounded` geometry (`4px`) with `sohne` typography.
+## Overview
 
-- **Theme Polarity:** Light-first
-- **Primary Brand Accent:** `#533afd`
-- **Surface & Ink:** `#ffffff` / `#000000`
-- **Component Character:** `rounded` controls (`border-radius: 4px`)
-- **Font Pairing:** Display `sohne`, Body `sohne`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Light first (`light_first`)
+- **Surface and ink:** `#ffffff` page, `#000000` text
+- **Primary color:** `#533afd`, for the main actions
+- **Buttons:** `rounded`, `4px` corners
+- **Fonts:** headings `sohne`, body `sohne`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Light-first (`light_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
 | Background | `#ffffff` | `--brand-bg` | `--color-brand-bg` |
 | Text | `#000000` | `--brand-text` | `--color-brand-text` |
 | Primary | `#533afd` | `--brand-primary` | `--color-brand-primary` |
+| Accent | `#061b31` | `--brand-accent` | `--color-brand-accent` |
 | Button Background | `#533afd` | `--brand-button-bg` | `--color-brand-button-bg` |
 | Button Text | `#ffffff` | `--brand-button-text` | `--color-brand-button-text` |
 
@@ -29,6 +59,7 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
   --brand-bg: #ffffff;
   --brand-text: #000000;
   --brand-primary: #533afd;
+  --brand-accent: #061b31;
   --brand-button-bg: #533afd;
   --brand-button-text: #ffffff;
   --brand-radius: 4px;
@@ -38,42 +69,31 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
   --color-brand-bg: #ffffff;
   --color-brand-text: #000000;
   --color-brand-primary: #533afd;
+  --color-brand-accent: #061b31;
   --color-brand-button-bg: #533afd;
   --color-brand-button-text: #ffffff;
   --radius-brand: 4px;
 }
 ```
 
-- **Detected Palette:** `#533afd` (primary), `#ffffff` (background), `#000000` (text)
+- **Detected palette:** `#533afd` (primary), `#061b31` (accent), `#ffffff` (background), `#000000` (text)
 
-## Typography & Components
+## Typography
 
 - **sohne** (`css`)
-- **Heading / Display:** `sohne`
+- **SourceCodePro** (`css`)
+- **Heading:** `sohne`
 - **Body:** `sohne`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `SourceCodePro`
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | sohne | 48px / 1.1 | 700 | -0.02em |
-| H2 | sohne | 36px / 1.15 | 600 | -0.02em |
-| H3 | sohne | 24px / 1.25 | 600 | -0.01em |
-| H4 | sohne | 20px / 1.3 | 600 | 0 |
-| H5 | sohne | 18px / 1.4 | 600 | 0 |
-| H6 | sohne | 14px / 1.4 | 600 | 0.02em |
-| Body | sohne | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `rounded` (border-radius: `4px`)
+- **Buttons:** `rounded` (border-radius: `4px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `4px` |
-| Input | `4px` |
-| Card | `calc(4px * 1.5)` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -82,3 +102,17 @@ Light-first interface pairing `#ffffff` surfaces with `#000000` ink, anchored by
   border-radius: var(--brand-radius, 4px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#533afd` for the main action on a screen.
+- Do design the light theme first.
+- Do set text in `sohne`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

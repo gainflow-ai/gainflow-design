@@ -1,6 +1,6 @@
 {
   "name": "gainflow-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn a website into DESIGN.md for coding agents. Extract colors, typography, CSS variables and Tailwind tokens, and save the logo as SVG.",
   "keywords": [
     "gainflow",

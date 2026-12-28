@@ -25,18 +25,18 @@ This prints a bundled excerpt from [gainflow.ai](https://gainflow.ai). It runs o
 ```css
 :root {
   --brand-bg: #f5f2eb;
-  --brand-text: #000000;
+  --brand-text: #1a1916;
   --brand-button-bg: #1a1916;
   --brand-button-text: #ffffff;
   --brand-radius: 9999px;
 }
 ```
 
-The [sample design file](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/gainflow/DESIGN.md) also includes Tailwind v4 tokens, a type scale and radii for individual components. For example, Gainflow uses pill buttons, 12px inputs and 16px cards.
+The [sample design file](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/gainflow/DESIGN.md) follows [Google's open DESIGN.md format](https://github.com/google-labs-code/design.md): design tokens as YAML at the top, then sections for colors, typography, shapes and components. It includes the same colors as Tailwind v4 tokens. Values the lookup did not read from the site, such as type sizes and spacing, are named as missing instead of guessed.
 
 ## See the difference
 
-[![Two pricing cards from the same Claude Code prompt. The Linear file changes a violet button with rounded corners to a light pill on a dark card.](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/assets/claude-code.png)](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/claude-code/README.md)
+[![Two pricing cards from the same Claude Code prompt. The Linear file changes a green button with rounded corners to a light pill on a dark card.](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/assets/claude-code.png)](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/claude-code/README.md)
 
 [Watch the 13 second comparison](https://raw.githubusercontent.com/gainflow-ai/gainflow-design/main/assets/claude-code.mp4) · [Prompt and original HTML](https://github.com/gainflow-ai/gainflow-design/blob/main/examples/claude-code/README.md)
 
@@ -52,7 +52,7 @@ npx gainflow-design gainflow.ai -o brand/ --logo
 
 ```text
 brand/
-  DESIGN.md   Colors, typography, CSS variables and component shapes
+  DESIGN.md   Color and font tokens, CSS variables and the button shape
   logo.svg    Brand logo, requested with --logo
 ```
 
@@ -60,7 +60,7 @@ Replace `gainflow.ai` with your domain or URL. A URL selects the site's hostname
 
 Review the extracted values, then give your coding agent a task it can verify.
 
-> Read brand/DESIGN.md. Update the pricing cards using the existing CSS variables. Match the heading weight, card radius and button colors. Keep the copy and layout intact. List any tokens you couldn't match.
+> Read brand/DESIGN.md. Update the pricing cards using the existing CSS variables. Match the fonts, button colors and button radius. Keep the copy and layout intact. List any tokens you couldn't match.
 
 ## Common workflows
 

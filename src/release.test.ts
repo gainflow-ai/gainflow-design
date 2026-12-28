@@ -52,6 +52,8 @@ describe("packaged CLI", () => {
     )
     expect(code).toBe(0)
     expect(stdout.write).toHaveBeenCalledWith(example)
+    expect(example.startsWith("---\nversion: alpha\n")).toBe(true)
+    expect(example).toContain("\n## Colors\n")
     expect(example).toContain("--brand-bg")
     expect(example).not.toMatch(/gf_(?:live|pub)_|[?&]token=/)
     expect(fetchFn).not.toHaveBeenCalled()

@@ -1,20 +1,46 @@
-# GitHub · DESIGN.md
+---
+version: alpha
+name: "GitHub"
+description: "Colors, fonts and button shape read from the public github.com homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#08872b"
+  on-primary: "#ffffff"
+  background: "#ffffff"
+  text: "#1f2328"
+typography:
+  heading:
+    fontFamily: "Mona Sans"
+  body:
+    fontFamily: "Mona Sans"
+rounded:
+  control: 6px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [github.com](https://github.com/) · 2026-12-21 · Extracted by Gainflow
+# GitHub design system
 
-## Visual Overview
+Source: [github.com](https://github.com/) · 2026-12-28 · Extracted by Gainflow
 
-Light-first interface pairing `#ffffff` surfaces with `#1f2328` ink, anchored by `#08872b` primary actions. Controls use `rounded` geometry (`6px`) with `Mona Sans` typography.
+## Overview
 
-- **Theme Polarity:** Light-first
-- **Primary Brand Accent:** `#08872b`
-- **Surface & Ink:** `#ffffff` / `#1f2328`
-- **Component Character:** `rounded` controls (`border-radius: 6px`)
-- **Font Pairing:** Display `Mona Sans`, Body `Mona Sans`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Light first (`light_first`)
+- **Surface and ink:** `#ffffff` page, `#1f2328` text
+- **Primary color:** `#08872b`, for the main actions
+- **Buttons:** `rounded`, `6px` corners
+- **Fonts:** headings `Mona Sans`, body `Mona Sans`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Light-first (`light_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
@@ -44,36 +70,23 @@ Light-first interface pairing `#ffffff` surfaces with `#1f2328` ink, anchored by
 }
 ```
 
-- **Detected Palette:** `#08872b` (primary), `#ffffff` (background), `#1f2328` (text)
+- **Detected palette:** `#08872b` (primary), `#ffffff` (background), `#1f2328` (text)
 
-## Typography & Components
+## Typography
 
 - **Mona Sans** (`css`)
-- **Heading / Display:** `Mona Sans`
+- **Heading:** `Mona Sans`
 - **Body:** `Mona Sans`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (system fallback)
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | Mona Sans | 48px / 1.1 | 700 | -0.02em |
-| H2 | Mona Sans | 36px / 1.15 | 600 | -0.02em |
-| H3 | Mona Sans | 24px / 1.25 | 600 | -0.01em |
-| H4 | Mona Sans | 20px / 1.3 | 600 | 0 |
-| H5 | Mona Sans | 18px / 1.4 | 600 | 0 |
-| H6 | Mona Sans | 14px / 1.4 | 600 | 0.02em |
-| Body | Mona Sans | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `rounded` (border-radius: `6px`)
+- **Buttons:** `rounded` (border-radius: `6px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `6px` |
-| Input | `6px` |
-| Card | `calc(6px * 1.5)` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -82,3 +95,17 @@ Light-first interface pairing `#ffffff` surfaces with `#1f2328` ink, anchored by
   border-radius: var(--brand-radius, 6px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#08872b` for the main action on a screen.
+- Do design the light theme first.
+- Do set text in `Mona Sans`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

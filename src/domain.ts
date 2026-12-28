@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util"
 
-export const CLI_VERSION = "0.2.0"
+export const CLI_VERSION = "0.3.0"
 export const DEFAULT_BASE_URL = "https://api.gainflow.ai"
 export const DEFAULT_CDN_URL = "https://img.gainflow.ai"
 export const FREE_KEY_URL = "https://app.gainflow.ai/api-keys"

@@ -1,20 +1,46 @@
-# Cursor · DESIGN.md
+---
+version: alpha
+name: "Cursor"
+description: "Colors, fonts and button shape read from the public cursor.com homepage on 2026-12-28."
+omitted:
+  - section: spacing
+    reason: "Not read from the site"
+colors:
+  primary: "#26251e"
+  on-primary: "#f7f7f4"
+  background: "#f7f7f4"
+  text: "#26251e"
+typography:
+  heading:
+    fontFamily: "CursorGothic"
+  body:
+    fontFamily: "CursorGothic"
+rounded:
+  control: 9999px
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+---
 
-Source: [cursor.com](https://cursor.com/) · 2026-12-21 · Extracted by Gainflow
+# Cursor design system
 
-## Visual Overview
+Source: [cursor.com](https://cursor.com/) · 2026-12-28 · Extracted by Gainflow
 
-Light-first interface pairing `#f7f7f4` surfaces with `#26251e` ink, anchored by `#26251e` primary actions. Controls use `pill` geometry (`9999px`) with `CursorGothic` typography.
+## Overview
 
-- **Theme Polarity:** Light-first
-- **Primary Brand Accent:** `#26251e`
-- **Surface & Ink:** `#f7f7f4` / `#26251e`
-- **Component Character:** `pill` controls (`border-radius: 9999px`)
-- **Font Pairing:** Display `CursorGothic`, Body `CursorGothic`, Mono `ui-monospace, SFMono-Regular, Menlo, monospace`
+- **Theme:** Light first (`light_first`)
+- **Surface and ink:** `#f7f7f4` page, `#26251e` text
+- **Primary color:** `#26251e`, for the main actions
+- **Buttons:** `pill`, `9999px` corners
+- **Fonts:** headings `CursorGothic`, body `CursorGothic`
 
-## Theme & Color Tokens
-
-- **Theme Mode:** Light-first (`light_first`)
+## Colors
 
 | Role | Hex | CSS Variable | Tailwind v4 Token |
 | --- | --- | --- | --- |
@@ -41,36 +67,23 @@ Light-first interface pairing `#f7f7f4` surfaces with `#26251e` ink, anchored by
 }
 ```
 
-- **Detected Palette:** `#f7f7f4` (background), `#26251e` (text)
+- **Detected palette:** `#f7f7f4` (background), `#26251e` (text)
 
-## Typography & Components
+## Typography
 
 - **CursorGothic** (`css`)
-- **Heading / Display:** `CursorGothic`
+- **Heading:** `CursorGothic`
 - **Body:** `CursorGothic`
-- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`system fallback`)
+- **Monospace:** `ui-monospace, SFMono-Regular, Menlo, monospace` (system fallback)
 
-| Level | Font | Size / Line Height | Weight | Tracking |
-| --- | --- | --- | --- | --- |
-| H1 | CursorGothic | 48px / 1.1 | 700 | -0.02em |
-| H2 | CursorGothic | 36px / 1.15 | 600 | -0.02em |
-| H3 | CursorGothic | 24px / 1.25 | 600 | -0.01em |
-| H4 | CursorGothic | 20px / 1.3 | 600 | 0 |
-| H5 | CursorGothic | 18px / 1.4 | 600 | 0 |
-| H6 | CursorGothic | 14px / 1.4 | 600 | 0.02em |
-| Body | CursorGothic | 16px / 1.6 | 400 | 0 |
-| Mono | ui-monospace, SFMono-Regular, Menlo, monospace | 14px / 1.5 | 400 | 0 |
+Sizes, weights and line heights were not read from the site.
 
-## Radii & Button Shapes
+## Shapes
 
-- **Button Shape:** `pill` (border-radius: `9999px`)
+- **Buttons:** `pill` (border-radius: `9999px`)
+- Other corners were not read from the site.
 
-| Component | Border Radius |
-| --- | --- |
-| Primary Button | `9999px` |
-| Input | `12px` |
-| Card | `16px` |
-| Badge | `9999px` |
+## Components
 
 ```css
 .btn-primary {
@@ -79,3 +92,17 @@ Light-first interface pairing `#f7f7f4` surfaces with `#26251e` ink, anchored by
   border-radius: var(--brand-radius, 9999px);
 }
 ```
+
+## Do's and Don'ts
+
+- Do use `#26251e` for the main action on a screen.
+- Do design the light theme first.
+- Do set text in `CursorGothic`, and check its license before you ship it.
+- Do pick one type and spacing scale and keep it on every screen: this file has none from the site.
+- Don't add colors that are not in this file.
+
+## Using this file
+
+- **Claude Code:** save it as `DESIGN.md` in the repo root and import it from `CLAUDE.md`.
+- **Cursor:** save it in the repo root and point to it from a rule in `.cursor/rules`.
+- **Other agents:** paste the `:root` or `@theme` block into your global CSS, then ask for a screen that follows DESIGN.md.

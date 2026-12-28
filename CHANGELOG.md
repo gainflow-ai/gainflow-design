@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- The `--demo` example, the sample file and the eight gallery files now follow [Google's open DESIGN.md format](https://github.com/google-labs-code/design.md), the same layout a live lookup returns: YAML tokens at the top, then Overview, Colors, Typography, Shapes and Components. The CLI options and exports are unchanged.
+- The files no longer include a type scale or radii for inputs, cards and badges. Those values were defaults, not read from the sites. Each file names what is missing.
+- The Claude Code comparison was repeated with the new Linear file.
+
 ## 0.2.0
 
 - Preview a real DESIGN.md excerpt with `npx gainflow-design --demo`. Once installed, the demo runs offline without a key.
