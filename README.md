@@ -44,7 +44,7 @@ The [sample design file](https://github.com/gainflow-ai/gainflow-design/blob/mai
 
 ## Use your own domain
 
-[Create a Gainflow key](https://app.gainflow.ai/api-keys) and set `GAINFLOW_API_KEY` in your environment. A successful brand lookup costs [10 credits](https://docs.gainflow.ai/features/brands).
+[Create a Gainflow key](https://app.gainflow.ai/api-keys) and set `GAINFLOW_API_KEY` in your environment. A successful brand lookup costs [5 credits](https://docs.gainflow.ai/features/brands).
 
 ```sh
 npx gainflow-design gainflow.ai -o brand/ --logo

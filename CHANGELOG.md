@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Corrects the price of a brand lookup in the README and the agent guide: 5 credits. Version 0.3.1 said 10. Options, exports and output are unchanged.
+
 ## 0.3.1
 
 - A brand lookup costs 10 credits since January 1, 2027. The README and the agent guide now say so. Options, exports and output are unchanged.
