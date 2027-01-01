@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- A brand lookup costs 10 credits since January 1, 2027. The README, the agent guide and the CLI text say so. Options, exports and output are unchanged.
+
 ## 0.3.0
 
 - The `--demo` example, the sample file and the eight gallery files now follow [Google's open DESIGN.md format](https://github.com/google-labs-code/design.md), the same layout a live lookup returns: YAML tokens at the top, then Overview, Colors, Typography, Shapes and Components. The CLI options and exports are unchanged.
